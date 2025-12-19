@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F9F8F4;
+  /* Warm Ivory */
+  --foreground: #1A1A1A;
+  /* Charcoal Black */
+  --accent: #8B0000;
+  /* Deep Crimson Red */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent: var(--accent);
+
+  --font-playfair: var(--font-playfair);
+  --font-inter: var(--font-inter);
+  --font-space: var(--font-space);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Keeping the same palette as requested "Not dark + gold", but for system dark mode preference we might want to respect it or enforce the brand. 
+       The user explicitly said "Not dark + gold", "Background: Warm ivory". 
+       I will force the light theme as the primary brand identity, or perhaps a very dark charcoal for dark mode. 
+       For now, let's stick to the brand colors. If they want a dark mode, we can add it later. 
+       Actually, user said "Background: Warm ivory / off-white". I will enforce this or simple inversion.
+       Let's just remove the media query override for now to enforce the brand identity requested. 
+    */
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+  /* For smooth scroll & parallax safety */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-playfair), serif;
+}
+
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
 }
